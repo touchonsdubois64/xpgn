@@ -137,3 +137,12 @@ pas de saut de section ; le diagramme indépendant (second éditeur) est annonc�
 - **Export** : Word (`src/docx.js`, sans dépendance, lit les styles calculés ; sections et colonnes conservées ; images en PNG) ; PDF par l'impression du navigateur.
 
 À faire : diagramme indépendant (second éditeur), pagination fine des sections à 2 colonnes (traitées comme un seul bloc), zoom de la page A4 sur petit écran.
+
+## Étape 5 — xpgn6 (export, en-tête/pied de page, figurines, éditeur)
+
+- **PDF** : surlignages des variantes conservés (`print-color-adjust`), figurines réduites (1,2 em), en-tête et pied de page (`src/headerfooter.js` : 3 zones, champs `{page}` `{pages}` `{titre}` `{date}` ; boîtes de marge CSS, Chrome/Edge).
+- **Word** : même en-tête / pied de page (champs PAGE et NUMPAGES), légendes de diagrammes sans surlignage hérité, figurines en police **XPgn Figurines** embarquée dans le .docx (texte modifiable sous Word).
+- **Police de figurines** : `tools/build-figurine-font.py` construit `public/fonts/XPgnFigurines.ttf` à partir de `public/pieces/alpha/*.svg` (pour changer de dessin : remplacer les SVG puis relancer le script).
+- **Éditeur** : tailles 8-9-10-13-15 ajoutées ; exposant/indice = police réduite de 2 tailles ; police / taille / style en cours cochés dans les menus ; taille manuelle (px) des images à la place de XL ; police « Figurines » + symboles ♔…♟ ; bouton ¶ (zone de texte d'introduction avant les coups) ; annuler / rétablir réécrits (instantanés du texte de tous les coups + colonnes, Ctrl+Z / Ctrl+Y).
+
+À faire : taille / alignement / retrait des coups et variantes (sélection) ; plusieurs zones de texte au même endroit ; écran « plein champ » = lecteur, « A4 » = export ; vérifier l'écart de colonnes PDF / Word.
