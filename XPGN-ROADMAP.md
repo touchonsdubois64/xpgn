@@ -146,3 +146,33 @@ pas de saut de section ; le diagramme indépendant (second éditeur) est annonc�
 - **Éditeur** : tailles 8-9-10-13-15 ajoutées ; exposant/indice = police réduite de 2 tailles ; police / taille / style en cours cochés dans les menus ; taille manuelle (px) des images à la place de XL ; police « Figurines » + symboles ♔…♟ ; bouton ¶ (zone de texte d'introduction avant les coups) ; annuler / rétablir réécrits (instantanés du texte de tous les coups + colonnes, Ctrl+Z / Ctrl+Y).
 
 À faire : taille / alignement / retrait des coups et variantes (sélection) ; plusieurs zones de texte au même endroit ; écran « plein champ » = lecteur, « A4 » = export ; vérifier l'écart de colonnes PDF / Word.
+
+## Étape 6 — V2
+
+- **Police de figurines Alpha2 en couleur** (`XPgn Figurines`) : clavier R D T F C P (blancs) / r d t f c p (noirs), glyphes COLR/CPAL tirés des SVG (`tools/build-figurine-font.py`) ; utilisée dans l'éditeur (menu Police, symboles), les en-têtes/pieds de page et l'export Word (police embarquée).
+- **En-tête / pied de page dans l'éditeur** : mode « A4 », clic dans la marge, 3 zones indépendantes, texte enrichi, champs `{page} {pages} {titre} {date}` ; enregistrés dans le PGN (`[XHeader]`, `[XFooter]`) ; Word = vrais en-tête/pied de page ; PDF = boîtes de marge (style du premier texte de chaque zone, figurines en images).
+- **Zones de texte indépendantes** (bouton « T ») : plusieurs par coup, y compris avant le premier coup (`[%xzone]`).
+- **Menu « Coups »** : taille des coups / variantes / figurines, retrait des variantes, justification — pour tout le document (`[XMoves]`).
+- **Mode A4** sans boutons de variantes ; boutons « remonter » et « supprimer » masqués dans l'aperçu (œil).
+- **Enregistrement** : fenêtre « Enregistrer sous » (Chrome / Edge) pour XPgn et Word ; PDF : nom choisi puis fenêtre d'impression.
+- Annuler / rétablir couvre aussi les zones de texte.
+
+### Police de figurines sous Windows / Word
+- `public/fonts/XPgnFigurines.ttf` : version couleur (Alpha2). `public/fonts/XPgnFigurines-Mono.ttf` : même nom de famille, contour seul, plus compatible. N'installer qu'UNE des deux.
+- Installation Windows : clic droit sur le fichier → « Installer pour tous les utilisateurs », puis fermer complètement Word et le rouvrir.
+- Export Word : au choix police embarquée (texte modifiable) ou images PNG ; le choix est mémorisé.
+
+### Étape 7
+- Word : interligne identique à l'écran / PDF (conversion de `line-height`), justification et réglages des coups par section, figurines un peu plus grandes, marge élargie dans la police.
+- Repère de saut de section en mode page (étiquette dans la marge + trait pointillé, non imprimé).
+- Diagrammes insérés : qualité au choix (PNG 520 / 1040 / 2080 px ou SVG) ; l'export Word garde la définition d'origine.
+- Menu « Coups » : portée « tout le document » ou « section du coup affiché » (réglage porté par le saut de section, `data-mstyle`).
+
+### Étape 8
+- Surlignage des variantes porté par des `.var-run` (coups seulement) : les diagrammes et commentaires d'une variante en retrait ne sont plus colorés.
+- PDF : les images (diagrammes) sont redessinées en haute définition avant l'impression.
+- Word : espacement extérieur des blocs de texte (marge + marge intérieure), diagrammes en interligne simple, interligne des coups calé sur l'écran ; police du mode page fixée à 16 px (identique au PDF et au Word).
+
+### Étape 9
+- Word : colonnes équilibrées (fin de section continue après la dernière section à 2 colonnes), interligne mesuré sur l'écran pour les coups et les paragraphes.
+- Diagrammes insérés : options « trait » (disque blanc ou noir à droite de l'échiquier, `turn` dans `buildDiagram`) et « légende au-dessus / au-dessous » (paragraphes centrés).
