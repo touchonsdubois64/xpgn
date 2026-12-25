@@ -164,6 +164,10 @@
                 title="Winning Zone (position figée, mode analyse ou à vous de jouer) : 7 pièces au plus, tablebases (vert = gain, jaune = nulle, rose = perte) ; au-delà, évaluation de Stockfish sur les cases accessibles (vert ≥ +1, bleu entre 0 et +1, jaune 0, orange entre −1 et 0, rose ≤ −1)">
           <span class="z-win">+</span><span class="z-plus">&plusmn;</span><span class="z-draw">=</span><span class="z-loss">&minus;</span>
         </button>
+        <button type="button" id="zone-same" class="zone-btn zone-round" aria-pressed="false" aria-label="Winning Zone, trait conservé"
+                title="Winning Zone, trait conservé : évalue la position après avoir posé la pièce, comme si c’était encore à votre camp de jouer (mêmes couleurs que le carré). Les cases d’où la pièce donnerait échec restent sans couleur.">
+          <span class="z-win">+</span><span class="z-plus">&plusmn;</span><span class="z-draw">=</span><span class="z-loss">&minus;</span>
+        </button>
       </div>
       <div id="eval-panel" class="eval-panel" aria-live="polite">
         <div id="eval-head" class="eval-head"></div>
